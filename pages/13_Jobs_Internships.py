@@ -1,4 +1,4 @@
-"""Page 6: Jobs & Internships — Burgundy + Blush Personalized India-Eligible Opportunities."""
+"""Page 6: Jobs & Internships — Top 10 Personalized India-Eligible Opportunities."""
 
 from __future__ import annotations
 
@@ -25,128 +25,100 @@ apply_custom_css()
 render_sidebar_branding()
 t = get_theme()
 
-# Burgundy + Blush | Minimal & Premium tokens (matching unified SkillMap theme)
-_G_PRIMARY = t["primary"]        # #632C43 Primary Burgundy
-_G_SECONDARY = t["secondary"]    # #7B3854 Secondary Burgundy
-_G_ROSE = t["rose"]              # #A64D68 Rose
-_G_MINT = t["pale_blush"]        # #FAF0F1 Pale Blush
-_G_BLUSH = t["blush"]            # #E8B9C6 Blush
-_G_CHAMPAGNE = t["champagne"]    # #D9AE75 Champagne Accent
-_G_BG = t["bg"]                  # #FCF9F8 Warm Background
-_G_CARD = t["card_bg"]           # #FFFFFF White
-_G_TEXT = t["text"]              # #35242B Primary Text
-_G_MUTED = t["text_muted"]       # #806D73 Secondary Text
-_G_BORDER = t["border"]          # #EBDDE1 Border
+_PRIMARY = t["primary"]
+_SECONDARY = t["secondary"]
+_ROSE = t["rose"]
+_PALE_BLUSH = t["pale_blush"]
+_BLUSH = t["blush"]
+_CHAMPAGNE = t["champagne"]
+_BG = t["bg"]
+_CARD = t["card_bg"]
+_TEXT = t["text"]
+_MUTED = t["text_muted"]
+_BORDER = t["border"]
 
 st.markdown(
     f"""
     <style>
-    [data-testid="stAppViewContainer"], .stApp {{
-        background-color: {_G_BG} !important;
-        color: {_G_TEXT} !important;
-    }}
-    [data-testid="stSidebar"] {{
-        background-color: {_G_BG} !important;
-        border-right: 1px solid {_G_BORDER} !important;
-    }}
-    [data-testid="stSidebar"] [data-testid="stSidebarNavLink"][aria-current="page"],
-    [data-testid="stSidebar"] a[aria-current="page"] {{
-        background-color: {_G_MINT} !important;
-        color: {_G_PRIMARY} !important;
-        border-left: 3px solid {_G_PRIMARY} !important;
-        border-radius: 10px !important;
-        font-weight: 700 !important;
-    }}
-    [data-testid="stSidebar"] a[aria-current="page"] span,
-    [data-testid="stSidebar"] a[aria-current="page"] svg {{
-        color: {_G_PRIMARY} !important;
-    }}
-    [data-testid="stVerticalBlockBorderWrapper"] {{
-        background-color: {_G_CARD} !important;
-        border: 1px solid {_G_BORDER} !important;
-        border-radius: 14px !important;
-        box-shadow: 0 2px 10px rgba(99, 44, 67, 0.04) !important;
-    }}
-    .stLinkButton > a[kind="primary"],
-    .stButton > button[kind="primary"] {{
-        background-color: {_G_PRIMARY} !important;
-        border-color: {_G_PRIMARY} !important;
-        color: #FFFFFF !important;
-        border-radius: 10px !important;
-        font-weight: 600 !important;
-    }}
-    .stLinkButton > a[kind="primary"]:hover,
-    .stButton > button[kind="primary"]:hover {{
-        background-color: {_G_SECONDARY} !important;
-        border-color: {_G_SECONDARY} !important;
-        color: #FFFFFF !important;
-    }}
-    .stButton > button[kind="secondary"] {{
-        background-color: {_G_CARD} !important;
-        border: 1px solid {_G_PRIMARY} !important;
-        color: {_G_PRIMARY} !important;
-        border-radius: 10px !important;
-        font-weight: 600 !important;
-    }}
     .gj-hero {{
-        background: linear-gradient(135deg, #FFFFFF 0%, {_G_MINT} 100%);
-        border: 1px solid {_G_BORDER};
-        border-left: 5px solid {_G_PRIMARY};
+        background: linear-gradient(135deg, #FFFFFF 0%, {_PALE_BLUSH} 100%);
+        border: 1px solid {_BORDER};
+        border-left: 5px solid {_PRIMARY};
         border-radius: 16px;
-        padding: 1.45rem 1.75rem;
-        margin-bottom: 1.15rem;
+        padding: 1.35rem 1.65rem;
+        margin-bottom: 1rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 1.5rem;
-        box-shadow: 0 4px 16px rgba(99, 44, 67, 0.05);
+        box-shadow: 0 3px 14px rgba(99, 44, 67, 0.05);
     }}
     .gj-eyebrow {{
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: {_G_ROSE};
-        margin-bottom: 0.35rem;
+        color: {_ROSE};
+        margin-bottom: 0.3rem;
     }}
     .gj-title {{
-        font-size: 1.95rem;
+        font-size: 1.85rem;
         font-weight: 800;
-        color: {_G_PRIMARY};
+        color: {_PRIMARY};
         line-height: 1.15;
-        margin: 0 0 0.45rem 0;
+        margin: 0 0 0.35rem 0;
     }}
     .gj-sub {{
-        font-size: 0.96rem;
-        color: {_G_MUTED};
+        font-size: 0.94rem;
+        color: {_MUTED};
         margin: 0;
-        max-width: 600px;
+        max-width: 620px;
     }}
     .gj-kpi {{
-        background: {_G_CARD};
-        border: 1px solid {_G_BORDER};
-        border-top: 3px solid {_G_PRIMARY};
+        background: {_CARD};
+        border: 1px solid {_BORDER};
+        border-top: 3px solid {_PRIMARY};
         border-radius: 14px;
-        padding: 0.85rem 1.1rem;
+        padding: 0.9rem 1.1rem;
+        min-height: 102px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
         box-shadow: 0 2px 8px rgba(99, 44, 67, 0.04);
     }}
     .gj-kpi-val {{
-        font-size: 1.45rem;
+        font-size: 1.55rem;
         font-weight: 800;
-        color: {_G_PRIMARY};
+        color: {_PRIMARY};
         line-height: 1.1;
     }}
     .gj-kpi-lbl {{
         font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: {_MUTED};
+    }}
+    .gj-meta-row {{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin: 0.45rem 0 0.25rem 0;
+    }}
+    .gj-chip {{
+        background: {_BG};
+        border: 1px solid {_BORDER};
+        color: {_TEXT};
+        border-radius: 999px;
+        padding: 0.18rem 0.65rem;
+        font-size: 0.77rem;
         font-weight: 600;
-        color: {_G_MUTED};
-        margin-top: 0.2rem;
     }}
     @media (max-width: 768px) {{
         .gj-hero {{
             flex-direction: column;
             align-items: flex-start;
-            padding: 1.15rem;
+            padding: 1.1rem;
         }}
         .gj-hero-art {{
             display: none;
@@ -158,10 +130,10 @@ st.markdown(
 )
 
 _SYMBOL_PALETTE: list[tuple[str, str]] = [
-    (_G_PRIMARY, "#FFFFFF"),
-    (_G_ROSE, "#FFFFFF"),
-    (_G_MINT, _G_PRIMARY),
-    (_G_SECONDARY, "#FFFFFF"),
+    (_PRIMARY, "#FFFFFF"),
+    (_ROSE, "#FFFFFF"),
+    (_PALE_BLUSH, _PRIMARY),
+    (_SECONDARY, "#FFFFFF"),
 ]
 
 
@@ -170,28 +142,28 @@ def _cached_india_live_jobs():
     return fetch_live_public_jobs(limit_per_source=45)
 
 
-# Hero Banner with embedded career SVG illustration
+# Hero Banner
 st.markdown(
     f"""
     <div class="gj-hero">
         <div>
-            <div class="gj-eyebrow">Find Your Dream Opportunity</div>
+            <div class="gj-eyebrow">Top 10 Personalized Opportunities • India Eligible</div>
             <h1 class="gj-title">Jobs &amp; Internships 🚀</h1>
-            <p class="gj-sub">Explore the best job and internship opportunities tailored to your skills, assessment, projects, and career goals.</p>
+            <p class="gj-sub">Top 10 verified full-time jobs and internships from reputed employers matched to your skills, assessment, projects, and career goals.</p>
         </div>
         <div class="gj-hero-art" aria-hidden="true">
-            <svg width="160" height="106" viewBox="0 0 160 106" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="12" y="24" width="96" height="66" rx="12" fill="#FFFFFF" stroke="{_G_BORDER}" stroke-width="2"/>
-                <rect x="42" y="14" width="36" height="14" rx="5" fill="{_G_MINT}" stroke="{_G_PRIMARY}" stroke-width="2"/>
-                <rect x="12" y="46" width="96" height="6" fill="{_G_MINT}"/>
-                <rect x="52" y="43" width="16" height="12" rx="4" fill="{_G_PRIMARY}"/>
-                <rect x="86" y="34" width="60" height="58" rx="10" fill="#FFFFFF" stroke="{_G_PRIMARY}" stroke-width="2"/>
-                <circle cx="104" cy="52" r="7" fill="{_G_MINT}" stroke="{_G_PRIMARY}" stroke-width="1.8"/>
-                <rect x="116" y="48" width="20" height="4" rx="2" fill="{_G_PRIMARY}"/>
-                <rect x="116" y="55" width="14" height="3" rx="1.5" fill="{_G_MUTED}"/>
-                <rect x="96" y="68" width="40" height="4" rx="2" fill="{_G_MINT}"/>
-                <rect x="96" y="77" width="30" height="4" rx="2" fill="{_G_ROSE}"/>
-                <circle cx="142" cy="22" r="10" fill="{_G_CHAMPAGNE}"/>
+            <svg width="150" height="98" viewBox="0 0 160 106" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="12" y="24" width="96" height="66" rx="12" fill="#FFFFFF" stroke="{_BORDER}" stroke-width="2"/>
+                <rect x="42" y="14" width="36" height="14" rx="5" fill="{_PALE_BLUSH}" stroke="{_PRIMARY}" stroke-width="2"/>
+                <rect x="12" y="46" width="96" height="6" fill="{_PALE_BLUSH}"/>
+                <rect x="52" y="43" width="16" height="12" rx="4" fill="{_PRIMARY}"/>
+                <rect x="86" y="34" width="60" height="58" rx="10" fill="#FFFFFF" stroke="{_PRIMARY}" stroke-width="2"/>
+                <circle cx="104" cy="52" r="7" fill="{_PALE_BLUSH}" stroke="{_PRIMARY}" stroke-width="1.8"/>
+                <rect x="116" y="48" width="20" height="4" rx="2" fill="{_PRIMARY}"/>
+                <rect x="116" y="55" width="14" height="3" rx="1.5" fill="{_MUTED}"/>
+                <rect x="96" y="68" width="40" height="4" rx="2" fill="{_PALE_BLUSH}"/>
+                <rect x="96" y="77" width="30" height="4" rx="2" fill="{_ROSE}"/>
+                <circle cx="142" cy="22" r="10" fill="{_CHAMPAGNE}"/>
                 <path d="M138 22L141 25L147 19" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
         </div>
@@ -200,7 +172,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# Load complete saved profile & analytics strictly for the active student ID
+# Active Student Profile
 students = list_students()
 active_student_id = st.session_state.get("active_student_id")
 if active_student_id is None and students:
@@ -210,7 +182,7 @@ if active_student_id is None and students:
 student = get_student_by_id(active_student_id) if active_student_id is not None else None
 if student is None:
     with st.container(border=True):
-        st.info("Please create and save your Student Profile first to unlock personalized job and internship recommendations.")
+        st.info("Please create and save your Student Profile first to unlock personalized Top 10 job and internship recommendations.")
         if st.button("Go to Student Profile", type="primary", icon=":material/person_add:"):
             st.switch_page("pages/8_Student_Profile.py")
     st.stop()
@@ -262,62 +234,83 @@ results = recommend_live_jobs_and_internships(
     max_per_section=10,
 )
 
-rec_jobs = results["recommended_jobs"]
-rec_interns = results["recommended_internships"]
-all_scores = [x["score"] for x in [*rec_jobs, *rec_interns] if x.get("score") is not None]
-best_score = max(all_scores) if all_scores else 0.0
+top10_pool: list[dict[str, Any]] = results.get("top_10_opportunities") or sorted(
+    [*results["recommended_jobs"], *results["recommended_internships"]],
+    key=lambda x: (-x["score"], x["company"]),
+)[:10]
 
-# Refresh & IST status bar + 3 compact KPI cards
+# Refresh & Verified IST Bar
 r_left, r_right = st.columns([3.5, 1.0], vertical_alignment="center")
 with r_left:
     st.caption(
         f"Personalized for **{student['full_name']}** ({student.get('department') or student.get('branch') or 'Student'}) • "
-        f"Last checked: {feed_meta.get('fetched_at', 'Recent')}"
+        f"Last verified: {feed_meta.get('fetched_at', 'Recent')}"
     )
 with r_right:
     if st.button("Refresh Vacancies", width="stretch", icon=":material/refresh:"):
         _cached_india_live_jobs.clear()
         st.rerun()
 
+# Simple Filters
+with st.container(border=True):
+    f1, f2, f3, f4, f5 = st.columns([1.2, 1.5, 1.1, 1.0, 1.1])
+    with f1:
+        opp_filter = st.selectbox("Opportunity Type", ["All Opportunities", "Jobs", "Internships"], key="ji_type_filter")
+    with f2:
+        search_q = st.text_input("Company or Job Role", placeholder="e.g., Databricks, AI, Analyst...", key="ji_search_q").strip().lower()
+    with f3:
+        loc_opts = ["All Locations"] + sorted({str(x.get("location") or "India") for x in top10_pool})
+        loc_filter = st.selectbox("Location", loc_opts, key="ji_loc_filter")
+    with f4:
+        mode_opts = ["All Modes"] + sorted({str(x.get("work_mode") or "Remote") for x in top10_pool})
+        mode_filter = st.selectbox("Work Mode", mode_opts, key="ji_mode_filter")
+    with f5:
+        exp_opts = ["All Levels"] + sorted({str(x.get("experience_level") or "Entry Level") for x in top10_pool})
+        exp_filter = st.selectbox("Experience Level", exp_opts, key="ji_exp_filter")
+
+filtered_opps: list[dict[str, Any]] = []
+for item in top10_pool:
+    is_intern = item.get("employment_type") == "Internship"
+    if opp_filter == "Jobs" and is_intern:
+        continue
+    if opp_filter == "Internships" and not is_intern:
+        continue
+    if search_q and search_q not in item["company"].lower() and search_q not in item["role"].lower():
+        continue
+    if loc_filter != "All Locations" and item.get("location") != loc_filter:
+        continue
+    if mode_filter != "All Modes" and item.get("work_mode") != mode_filter:
+        continue
+    if exp_filter != "All Levels" and item.get("experience_level") != exp_filter:
+        continue
+    filtered_opps.append(item)
+
+# 3 Summary KPI Cards reflecting actual displayed opportunities
+disp_total = len(filtered_opps)
+disp_interns = sum(1 for x in filtered_opps if x.get("employment_type") == "Internship")
+disp_jobs = disp_total - disp_interns
+
 k1, k2, k3 = st.columns(3)
 with k1:
     st.markdown(
-        f'<div class="gj-kpi"><div class="gj-kpi-val">{len(rec_jobs)}</div>'
-        f'<div class="gj-kpi-lbl">Matching Jobs (India-Eligible)</div></div>',
+        f'<div class="gj-kpi"><div class="gj-kpi-lbl">Total Opportunities</div>'
+        f'<div class="gj-kpi-val">{disp_total}</div></div>',
         unsafe_allow_html=True,
     )
 with k2:
     st.markdown(
-        f'<div class="gj-kpi"><div class="gj-kpi-val">{len(rec_interns)}</div>'
-        f'<div class="gj-kpi-lbl">Matching Internships</div></div>',
+        f'<div class="gj-kpi"><div class="gj-kpi-lbl">Full-Time Jobs</div>'
+        f'<div class="gj-kpi-val">{disp_jobs}</div></div>',
         unsafe_allow_html=True,
     )
 with k3:
-    best_lbl = f"{best_score:.0f}%" if all_scores else "—"
     st.markdown(
-        f'<div class="gj-kpi"><div class="gj-kpi-val">{best_lbl}</div>'
-        f'<div class="gj-kpi-lbl">Best Career Match</div></div>',
+        f'<div class="gj-kpi"><div class="gj-kpi-lbl">Internships</div>'
+        f'<div class="gj-kpi-val">{disp_interns}</div></div>',
         unsafe_allow_html=True,
     )
 
-
-def _render_section_banner(icon_char: str, title: str, subtitle: str) -> None:
-    st.markdown(
-        f"""
-        <div style="background:{_G_MINT};border:1px solid {_G_BORDER};border-radius:14px;
-                    padding:0.75rem 1.15rem;margin:1rem 0 0.65rem 0;display:flex;align-items:center;gap:0.85rem;">
-            <div style="width:38px;height:38px;min-width:38px;border-radius:999px;background:{_G_PRIMARY};
-                        color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:700;">
-                {icon_char}
-            </div>
-            <div>
-                <div style="font-size:1.1rem;font-weight:800;color:{_G_TEXT};line-height:1.2;">{html.escape(title)}</div>
-                <div style="font-size:0.82rem;color:{_G_MUTED};margin-top:0.1rem;">{html.escape(subtitle)}</div>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+st.markdown("<div style='height: 0.6rem;'></div>", unsafe_allow_html=True)
 
 
 def _symbol_colors(company_name: str) -> tuple[str, str]:
@@ -337,7 +330,7 @@ def _render_company_identity_html(comp_name: str, logo_url: str) -> str:
         safe_url = html.escape(logo_url, quote=True)
         safe_alt = html.escape(comp_name, quote=True)
         return (
-            f"<div style='width:44px;height:44px;min-width:44px;border-radius:10px;border:1px solid {_G_BORDER};"
+            f"<div style='width:44px;height:44px;min-width:44px;border-radius:10px;border:1px solid {_BORDER};"
             f"background:#FFFFFF;display:flex;align-items:center;justify-content:center;overflow:hidden;'>"
             f"<img src='{safe_url}' alt='{safe_alt}' "
             f"style='width:36px;height:36px;object-fit:contain;display:block;' "
@@ -348,99 +341,69 @@ def _render_company_identity_html(comp_name: str, logo_url: str) -> str:
     return fallback.format(display_mode="flex")
 
 
-def _render_vacancy_card(item: dict[str, Any]) -> None:
+def _render_opportunity_card(item: dict[str, Any]) -> None:
     comp_name = str(item.get("company") or "Company").strip()
     role_name = str(item.get("role") or "").strip()
     logo_url = str(item.get("company_logo") or "").strip()
+    emp_type = "Internship" if item.get("employment_type") == "Internship" else "Full-Time Job"
 
     badge_txt = str(item.get("badge") or "Good Match").strip()
     score_val = item.get("score")
     badge_display = f"{badge_txt} • {score_val:.0f}%" if score_val is not None else badge_txt
-    b_bg, b_fg = (_G_MINT, _G_PRIMARY) if badge_txt == "High Match" else ("#FDF5F7", _G_ROSE)
+    b_bg, b_fg = (_PALE_BLUSH, _PRIMARY) if badge_txt == "High Match" else ("#FDF5F7", _ROSE)
 
     with st.container(border=True):
-        c_sym, c_comp, c_role, c_badge, c_btn = st.columns([0.45, 1.35, 1.85, 0.95, 1.15], vertical_alignment="center")
+        c_sym, c_main, c_badges, c_btn = st.columns([0.45, 2.55, 1.25, 1.2], vertical_alignment="center")
         with c_sym:
             st.markdown(_render_company_identity_html(comp_name, logo_url), unsafe_allow_html=True)
-        with c_comp:
+        with c_main:
             st.markdown(
-                f"<div title='{html.escape(comp_name)}' style='font-size:0.98rem;font-weight:700;color:{_G_TEXT};"
-                f"white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>{html.escape(comp_name)}</div>",
+                f"<div style='font-size:0.84rem;font-weight:700;color:{_ROSE};'>{html.escape(comp_name)}</div>"
+                f"<div style='font-size:1.02rem;font-weight:800;color:{_TEXT};line-height:1.25;'>{html.escape(role_name)}</div>",
                 unsafe_allow_html=True,
             )
-        with c_role:
+        with c_badges:
             st.markdown(
-                f"<div title='{html.escape(role_name)}' style='border-left:1px solid {_G_BORDER};padding-left:0.85rem;"
-                f"font-size:0.93rem;font-weight:600;color:{_G_TEXT};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>"
-                f"💼 {html.escape(role_name)}</div>",
-                unsafe_allow_html=True,
-            )
-        with c_badge:
-            st.markdown(
-                f"<span style='display:inline-block;background:{b_bg};color:{b_fg};border:1px solid {_G_BORDER};"
-                f"padding:0.2rem 0.65rem;border-radius:999px;font-size:0.75rem;font-weight:700;white-space:nowrap;'>"
-                f"{html.escape(badge_display)}</span>",
+                f"<div style='display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:flex-start;'>"
+                f"<span style='background:{_BG};color:{_TEXT};border:1px solid {_BORDER};padding:0.18rem 0.6rem;border-radius:999px;font-size:0.74rem;font-weight:700;'>{html.escape(emp_type)}</span>"
+                f"<span style='background:{b_bg};color:{b_fg};border:1px solid {_BLUSH};padding:0.18rem 0.6rem;border-radius:999px;font-size:0.74rem;font-weight:700;'>{html.escape(badge_display)}</span>"
+                f"</div>",
                 unsafe_allow_html=True,
             )
         with c_btn:
-            st.link_button("Apply on Website ↗", item["url"], type="primary", width="stretch")
+            st.link_button("Apply on Official Website ↗", item["url"], type="primary", width="stretch")
 
-        with st.expander("› Opportunity Details & Why It Matches"):
-            st.markdown(f"**Match Summary:** {html.escape(item.get('match_reason', ''))}")
+        chips = [
+            f"📍 {item.get('location') or 'India'}",
+            f"🏠 {item.get('work_mode') or 'Remote'}",
+            f"🎓 {item.get('qualification') or 'B.Tech / Graduate'}",
+            f"💼 {item.get('experience_level') or 'Entry Level'}",
+        ]
+        sal = str(item.get("salary_stipend") or "").strip()
+        if sal and sal.lower() != "not disclosed":
+            chips.append(f"💰 {sal}")
+        dl = str(item.get("deadline") or "").strip()
+        if dl and dl.lower() != "see official posting":
+            chips.append(f"🗓️ Deadline: {dl}")
+        st.markdown(
+            '<div class="gj-meta-row">' + "".join(f'<span class="gj-chip">{html.escape(c)}</span>' for c in chips) + "</div>",
+            unsafe_allow_html=True,
+        )
+
+        with st.expander("View Details & Why It Matches"):
+            st.markdown(f"**Why It Matches:** {html.escape(item.get('match_reason', ''))}")
             matched_str = ", ".join(item.get("matched_skills") or []) or "Aligned via role/profile context"
             missing_str = ", ".join(item.get("missing_skills") or []) or "None listed"
-            st.markdown(f"**Matched Skills:** {html.escape(matched_str)} &nbsp;|&nbsp; **Skill Gap:** {html.escape(missing_str)}")
-            st.caption(f"Source: {item.get('source', 'Verified Public API')} • Checked: {item.get('last_updated', 'Recent')}")
-
-
-def _render_paginated_section(items: list[dict[str, Any]], key_prefix: str, empty_msg: str) -> None:
-    if not items:
-        with st.container(border=True):
-            st.info(empty_msg)
-        return
-    page_size = 5
-    total_pages = max(1, (len(items) + page_size - 1) // page_size)
-    state_key = f"{key_prefix}_page"
-    cur_page = min(max(int(st.session_state.get(state_key, 1)), 1), total_pages)
-    start = (cur_page - 1) * page_size
-    for item in items[start : start + page_size]:
-        _render_vacancy_card(item)
-    if total_pages > 1:
-        p1, p2, p3 = st.columns([1, 2, 1], vertical_alignment="center")
-        with p1:
-            if st.button("← Previous", key=f"{key_prefix}_prev", disabled=cur_page <= 1, width="stretch"):
-                st.session_state[state_key] = cur_page - 1
-                st.rerun()
-        with p2:
-            st.markdown(
-                f"<div style='text-align:center;font-size:0.85rem;font-weight:600;color:{_G_MUTED};'>"
-                f"Page {cur_page} of {total_pages}</div>",
-                unsafe_allow_html=True,
+            st.markdown(f"**Matched Skills:** {html.escape(matched_str)} &nbsp;|&nbsp; **Missing Skills:** {html.escape(missing_str)}")
+            st.caption(
+                f"Source: {item.get('source', 'Verified Public API')} • "
+                f"Posted: {item.get('posted_date', 'Recent')} • Verified: {item.get('last_updated', 'Recent')}"
             )
-        with p3:
-            if st.button("Next →", key=f"{key_prefix}_next", disabled=cur_page >= total_pages, width="stretch"):
-                st.session_state[state_key] = cur_page + 1
-                st.rerun()
 
 
-_render_section_banner(
-    "💼",
-    f"Recommended Jobs ({len(rec_jobs)})",
-    "Top India-eligible live job vacancies ranked by your skills, assessment, projects, and career goals.",
-)
-_render_paginated_section(
-    rec_jobs,
-    "jobs_pg",
-    "No verified India-eligible live job vacancies matched your profile above 60% right now.",
-)
-
-_render_section_banner(
-    "🎓",
-    f"Recommended Internships ({len(rec_interns)})",
-    "Top India-eligible internship opportunities matched to your academic background and skills.",
-)
-_render_paginated_section(
-    rec_interns,
-    "interns_pg",
-    "No verified India-eligible live internship openings matched your profile above 60% right now.",
-)
+if filtered_opps:
+    for opp in filtered_opps:
+        _render_opportunity_card(opp)
+else:
+    with st.container(border=True):
+        st.info("No verified India-eligible opportunities match the current filters above 60%. Try broadening your filters or clicking Refresh Vacancies.")

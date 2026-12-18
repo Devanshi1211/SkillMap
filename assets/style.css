@@ -1,20 +1,20 @@
-/* SkillMap Premium Pink & White Theme */
+/* SkillMap Burgundy + Blush | Minimal & Premium Theme */
 
 :root {
-    --bg-main: #FFF7FB;
+    --bg-main: #FCF9F8;
     --bg-card: #FFFFFF;
-    --bg-subtle: #FCE7F3;
-    --border-warm: #FBCFE8;
-    --text-primary: #374151;
-    --text-secondary: #6B7280;
-    --pink-primary: #DB2777;
-    --pink-deep: #BE185D;
-    --pink-soft: #FCE7F3;
-    --teal-dark: #0F766E;
-    --teal-mid: #0D9488;
-    --teal-light: #CCFBF1;
-    --amber-accent: #D97706;
-    --amber-light: #FEF3C7;
+    --bg-subtle: #FAF0F1;
+    --border-warm: #EBDDE1;
+    --text-primary: #35242B;
+    --text-secondary: #806D73;
+    --pink-primary: #632C43;
+    --pink-deep: #7B3854;
+    --pink-soft: #FAF0F1;
+    --teal-dark: #632C43;
+    --teal-mid: #A64D68;
+    --teal-light: #FAF0F1;
+    --amber-accent: #D9AE75;
+    --amber-light: #FAF0F1;
 }
 
 .stApp {
@@ -29,10 +29,10 @@
     max-width: 1280px;
 }
 
-/* Sidebar Navigation — Clean White & Soft Pink SaaS Styling */
+/* Sidebar Navigation — Warm Burgundy + Blush SaaS Styling */
 section[data-testid="stSidebar"] {
-    background-color: #FFFFFF;
-    border-right: 1px solid #FCE7F3;
+    background-color: #FCF9F8;
+    border-right: 1px solid #EBDDE1;
 }
 
 section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] {
@@ -521,13 +521,13 @@ div[data-baseweb="textarea"] > div {
 
 /* Page header banner */
 .skillmap-header {
-    background: linear-gradient(135deg, #FFFFFF 0%, #F0FDFA 100%);
-    border: 1px solid #CCFBF1;
-    border-left: 5px solid #0F766E;
-    border-radius: 12px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #FAF0F1 100%);
+    border: 1px solid #EBDDE1;
+    border-left: 5px solid #632C43;
+    border-radius: 14px;
     padding: 1.25rem 1.5rem;
     margin-bottom: 1.5rem;
-    box-shadow: 0 1px 3px rgba(28, 25, 23, 0.05);
+    box-shadow: 0 2px 8px rgba(99, 44, 67, 0.04);
 }
 
 .skillmap-header-eyebrow {
@@ -535,21 +535,21 @@ div[data-baseweb="textarea"] > div {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #0D9488;
+    color: #A64D68;
     margin-bottom: 0.25rem;
 }
 
 .skillmap-header-title {
     font-size: 1.75rem;
-    font-weight: 700;
-    color: #1C1917;
+    font-weight: 800;
+    color: #632C43;
     margin: 0 0 0.35rem 0;
     line-height: 1.2;
 }
 
 .skillmap-header-subtitle {
     font-size: 0.96rem;
-    color: #57534E;
+    color: #806D73;
     margin: 0;
     line-height: 1.45;
 }
@@ -557,11 +557,11 @@ div[data-baseweb="textarea"] > div {
 /* KPI Metric Cards */
 .kpi-card {
     background-color: #FFFFFF;
-    border: 1px solid #E7E5E4;
-    border-top: 3px solid #0D9488;
-    border-radius: 10px;
+    border: 1px solid #EBDDE1;
+    border-top: 3px solid #632C43;
+    border-radius: 14px;
     padding: 1rem 1.15rem;
-    box-shadow: 0 1px 3px rgba(28, 25, 23, 0.04);
+    box-shadow: 0 2px 8px rgba(99, 44, 67, 0.04);
     height: 100%;
 }
 
@@ -570,14 +570,14 @@ div[data-baseweb="textarea"] > div {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #57534E;
+    color: #806D73;
     margin-bottom: 0.35rem;
 }
 
 .kpi-value {
     font-size: 1.75rem;
-    font-weight: 700;
-    color: #0F766E;
+    font-weight: 800;
+    color: #632C43;
     line-height: 1.15;
     margin-bottom: 0.25rem;
     word-break: break-word;
@@ -585,42 +585,41 @@ div[data-baseweb="textarea"] > div {
 
 .kpi-delta {
     font-size: 0.82rem;
-    color: #78716C;
+    color: #806D73;
 }
 
 /* Chart Card & Explanation Box */
 .chart-insight {
-    background-color: #F8FAFC;
-    background: #F5F2ED;
-    border-left: 3px solid #0D9488;
-    border-radius: 0 8px 8px 0;
+    background-color: #FAF0F1;
+    border-left: 3px solid #632C43;
+    border-radius: 0 10px 10px 0;
     padding: 0.7rem 1rem;
     margin-top: -0.35rem;
     margin-bottom: 1.25rem;
     font-size: 0.9rem;
-    color: #44403C;
+    color: #35242B;
     line-height: 1.45;
 }
 
 /* Insight / Recommendation Cards */
 .insight-card {
     background-color: #FFFFFF;
-    border: 1px solid #E7E5E4;
-    border-radius: 10px;
+    border: 1px solid #EBDDE1;
+    border-radius: 14px;
     padding: 1rem 1.25rem;
     margin-bottom: 0.9rem;
-    box-shadow: 0 1px 2px rgba(28, 25, 23, 0.03);
+    box-shadow: 0 2px 8px rgba(99, 44, 67, 0.04);
 }
 
 .insight-card h4 {
     margin: 0 0 0.4rem 0;
-    color: #0F766E;
+    color: #632C43;
     font-size: 1rem;
 }
 
 .insight-card p {
     margin: 0;
-    color: #44403C;
+    color: #35242B;
     font-size: 0.92rem;
     line-height: 1.45;
 }
@@ -628,21 +627,23 @@ div[data-baseweb="textarea"] > div {
 /* Status badges */
 .badge-ready {
     display: inline-block;
-    background-color: #CCFBF1;
-    color: #0F766E;
+    background-color: #FAF0F1;
+    color: #632C43;
+    border: 1px solid #E8B9C6;
     font-weight: 600;
     font-size: 0.78rem;
-    padding: 0.2rem 0.6rem;
+    padding: 0.2rem 0.65rem;
     border-radius: 999px;
 }
 
 .badge-gap {
     display: inline-block;
-    background-color: #FEF3C7;
-    color: #B45309;
+    background-color: #FDF5F7;
+    color: #A64D68;
+    border: 1px solid #E8B9C6;
     font-weight: 600;
     font-size: 0.78rem;
-    padding: 0.2rem 0.6rem;
+    padding: 0.2rem 0.65rem;
     border-radius: 999px;
 }
 

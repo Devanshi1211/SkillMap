@@ -98,6 +98,13 @@ if "profile_feedback" in st.session_state:
 
 # Defaults
 d_name = loaded_student["full_name"] if loaded_student else ""
+_d_parts = d_name.strip().split()
+d_first = (loaded_student.get("first_name") or "").strip() if loaded_student else ""
+d_last = (loaded_student.get("last_name") or "").strip() if loaded_student else ""
+if not d_first and _d_parts:
+    d_first = _d_parts[0]
+if not d_last and len(_d_parts) > 1:
+    d_last = " ".join(_d_parts[1:])
 d_email = loaded_student["email"] if loaded_student else ""
 d_college = loaded_student["college_name"] if loaded_student else ""
 d_degree = loaded_student["degree"] if (loaded_student and loaded_student["degree"] in DEGREE_OPTIONS) else "B.Tech / B.E."
@@ -121,7 +128,12 @@ with st.container(border=True):
     )
     c1, c2 = st.columns(2)
     with c1:
-        full_name = st.text_input("Full Name *", value=d_name, placeholder="e.g., Ananya Sharma", disabled=not is_editable)
+        fn_col, ln_col = st.columns(2)
+        with fn_col:
+            first_name = st.text_input("First Name *", value=d_first, placeholder="e.g., Devanshi", disabled=not is_editable)
+        with ln_col:
+            last_name = st.text_input("Last Name *", value=d_last, placeholder="e.g., Chauhan", disabled=not is_editable)
+        full_name = f"{first_name.strip()} {last_name.strip()}".strip()
         college_name = st.text_input("College Name *", value=d_college, placeholder="e.g., NIT Surat / Commerce College", disabled=not is_editable)
         department = st.selectbox("Department *", options=DEPARTMENT_OPTIONS, index=DEPARTMENT_OPTIONS.index(d_dept), disabled=not is_editable)
         specialization = st.text_input("Specialization (Optional)", value=d_spec, placeholder="e.g., Thermal, Power Systems, AI & Data Science, Finance", disabled=not is_editable)
@@ -173,8 +185,10 @@ with st.container(border=True):
 
 def _validate_and_save() -> int | None:
     errors: list[str] = []
-    if not full_name.strip():
-        errors.append("Full Name is required.")
+    if not first_name.strip():
+        errors.append("First Name is required.")
+    if not last_name.strip():
+        errors.append("Last Name is required.")
     if not email.strip() or not EMAIL_REGEX.match(email.strip()):
         errors.append("A valid Email Address is required.")
     if not college_name.strip():
@@ -190,6 +204,8 @@ def _validate_and_save() -> int | None:
     try:
         saved_id, action = upsert_student(
             full_name=full_name,
+            first_name=first_name,
+            last_name=last_name,
             email=email,
             college_name=college_name,
             degree=degree,

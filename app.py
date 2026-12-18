@@ -77,13 +77,6 @@ pages = [
         icon=":material/description:",
         url_path="final-student-report",
     ),
-    st.Page(
-        "pages/7_Settings.py",
-        title="Settings",
-        icon=":material/settings:",
-        url_path="settings",
-        visibility="hidden",
-    ),
 ]
 
 navigation = st.navigation(pages, position="sidebar", expanded=True)
@@ -91,25 +84,14 @@ navigation.run()
 
 with st.sidebar:
     st.divider()
-    foot_left, foot_right = st.columns([3.0, 1.0])
-    with foot_left:
-        st.markdown(
-            """
-            <div class="sidebar-footer-card">
-                <div>
-                    <div class="sidebar-footer-title">SkillMap v1.0</div>
-                    <div class="sidebar-footer-sub">Your Career. Your Skills. Your Future.</div>
-                </div>
+    st.markdown(
+        """
+        <div class="sidebar-footer-card">
+            <div>
+                <div class="sidebar-footer-title">SkillMap v1.0</div>
+                <div class="sidebar-footer-sub">Your Career. Your Skills. Your Future.</div>
             </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with foot_right:
-        st.markdown("<div style='height: 0.42rem;'></div>", unsafe_allow_html=True)
-        st.page_link(
-            "pages/7_Settings.py",
-            label="",
-            icon=":material/settings:",
-            help="Open Settings",
-            use_container_width=True,
-        )
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )

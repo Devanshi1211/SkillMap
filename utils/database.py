@@ -172,6 +172,8 @@ def init_db(db_path: Path | str | None = None) -> None:
         # Safe additive migrations
         student_cols = {r["name"] for r in conn.execute("PRAGMA table_info(students)").fetchall()}
         for col_name, col_type in [
+            ("first_name", "TEXT"),
+            ("last_name", "TEXT"),
             ("city", "TEXT"),
             ("department", "TEXT"),
             ("specialization", "TEXT"),
@@ -215,6 +217,8 @@ def _deserialize_student(row: sqlite3.Row | None) -> dict[str, Any] | None:
 def upsert_student(
     *,
     full_name: str,
+    first_name: str | None = None,
+    last_name: str | None = None,
     email: str,
     college_name: str,
     degree: str,
@@ -242,7 +246,7 @@ def upsert_student(
 
     with _connect(db_path) as conn:
         existing_by_email = conn.execute(
-            "SELECT id, career_preferences, city, department, specialization, preferred_job_type, subjects_studied "
+            "SELECT id, first_name, last_name, career_preferences, city, department, specialization, preferred_job_type, subjects_studied "
             "FROM students WHERE lower(email) = ?",
             (normalized_email,),
         ).fetchone()
@@ -257,10 +261,22 @@ def upsert_student(
             target_id = int(existing_by_email["id"])
         elif target_id is not None:
             existing_row = conn.execute(
-                "SELECT career_preferences, city, department, specialization, preferred_job_type, subjects_studied "
+                "SELECT first_name, last_name, career_preferences, city, department, specialization, preferred_job_type, subjects_studied "
                 "FROM students WHERE id = ?",
                 (target_id,),
             ).fetchone()
+
+        name_parts = full_name.strip().split()
+        final_first = (
+            first_name.strip()
+            if first_name is not None
+            else ((existing_row["first_name"] or "") if existing_row else (name_parts[0] if name_parts else ""))
+        )
+        final_last = (
+            last_name.strip()
+            if last_name is not None
+            else ((existing_row["last_name"] or "") if existing_row else (" ".join(name_parts[1:]) if len(name_parts) > 1 else ""))
+        )
 
         prefs_json = (
             json.dumps(career_preferences)
@@ -278,6 +294,8 @@ def upsert_student(
                 """
                 UPDATE students
                 SET full_name = ?,
+                    first_name = ?,
+                    last_name = ?,
                     email = ?,
                     college_name = ?,
                     degree = ?,
@@ -296,6 +314,8 @@ def upsert_student(
                 """,
                 (
                     full_name.strip(),
+                    final_first,
+                    final_last,
                     normalized_email,
                     college_name.strip(),
                     degree.strip(),
@@ -318,13 +338,15 @@ def upsert_student(
         cursor = conn.execute(
             """
             INSERT INTO students (
-                full_name, email, college_name, degree, department, branch, specialization,
+                full_name, first_name, last_name, email, college_name, degree, department, branch, specialization,
                 current_semester, graduation_year, cgpa, city, preferred_job_type,
                 subjects_studied, career_preferences, created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 full_name.strip(),
+                final_first,
+                final_last,
                 normalized_email,
                 college_name.strip(),
                 degree.strip(),

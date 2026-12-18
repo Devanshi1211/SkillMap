@@ -229,12 +229,23 @@ def _extract_skills(title: str, tags: list[str], desc: str) -> list[str]:
 
 def _infer_qualification(title: str, desc: str) -> str:
     blob = f"{title} {desc}".lower()
-    if any(k in blob for k in ("b.com", "m.com", "bba", "mba", "account", "finance")):
+    is_tech_or_data = any(
+        k in blob
+        for k in (
+            "b.tech", "b.e.", "computer science", "information technology",
+            "software", "developer", "engineer", "data ", "analyst",
+            "analytics", "business intelligence", "machine learning",
+            "artificial intelligence", "python", "sql",
+        )
+    )
+    if re.search(r"\b(b\.?com|m\.?com|bba|chartered accountant|cpa|icwa)\b", blob) and not is_tech_or_data:
         return "B.Com / BBA / MBA / Finance Graduate"
-    if any(k in blob for k in ("mechanical", "electrical", "civil", "engineering")):
-        return "B.Tech / B.E. / Diploma in relevant branch"
-    if any(k in blob for k in ("b.tech", "computer science", "software", "developer", "data")):
-        return "Graduate (B.Tech / BCA / MCA / B.Sc.) or equivalent"
+    if any(k in blob for k in ("mechanical", "electrical", "civil")) and "software" not in blob and "data" not in blob:
+        return "B.Tech / B.E. / Diploma in Core Engineering"
+    if is_tech_or_data or any(k in blob for k in ("bca", "mca", "b.sc")):
+        return "B.Tech / B.E. / Graduate (CS / IT / Data)"
+    if any(k in blob for k in ("mba", "finance", "accounting")):
+        return "B.Com / BBA / MBA / Finance Graduate"
     return "Relevant Graduate / Diploma"
 
 
@@ -723,16 +734,178 @@ def fetch_live_public_jobs(limit_per_source: int = 45) -> tuple[list[dict[str, A
             pass
         return out
 
+    _SR_COMPANIES: tuple[tuple[str, str], ...] = (
+        ("BoschGroup", "Bosch"),
+        ("NielsenIQ", "NielsenIQ"),
+        ("Experian", "Experian"),
+        ("Eurofins", "Eurofins"),
+    )
+
+    def _fetch_sr(pair: tuple[str, str]) -> list[dict[str, Any]]:
+        slug, comp = pair
+        out: list[dict[str, Any]] = []
+        try:
+            r = requests.get(
+                f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?country=in&limit=100",
+                timeout=6,
+                headers=headers,
+            )
+            if r.status_code != 200:
+                return out
+            for j in r.json().get("content", []):
+                title = str(j.get("name") or "").strip()
+                jid = str(j.get("id") or "").strip()
+                if not title or not jid:
+                    continue
+                loc_obj = j.get("location") or {}
+                city = str(loc_obj.get("city") or "").strip()
+                loc = f"{city}, India" if city else "India"
+                url = f"https://jobs.smartrecruiters.com/{slug}/{jid}"
+                exp_label = str((j.get("experienceLevel") or {}).get("label") or "")
+                emp_label = str((j.get("typeOfEmployment") or {}).get("label") or "")
+                emp_type = _infer_emp_type(title, emp_label)
+                out.append(
+                    {
+                        "external_id": f"sr_{slug}_{jid}",
+                        "title": title,
+                        "company_name": comp,
+                        "company_logo": "",
+                        "location": loc,
+                        "work_mode": "Remote" if loc_obj.get("remote") else "On-site / Hybrid",
+                        "employment_type": emp_type,
+                        "experience_level": _infer_experience(title, exp_label, emp_type),
+                        "qualification": _infer_qualification(title, exp_label),
+                        "sector": "Global MNC",
+                        "salary_stipend": "Not disclosed",
+                        "duration": "Internship term (see posting)" if emp_type == "Internship" else "N/A",
+                        "posted_date": str(j.get("releasedDate") or "")[:10] or "Recent",
+                        "deadline": "See official posting",
+                        "is_verified": True,
+                        "source": f"{comp} Official Careers (SmartRecruiters)",
+                        "apply_url": url,
+                        "required_skills": _extract_skills(title, [], exp_label),
+                        "description_snippet": f"{title} at {comp} ({loc}).",
+                        "last_updated": fetched_at,
+                    }
+                )
+        except Exception:
+            pass
+        return out
+
+    def _fetch_ashby_india(pair: tuple[str, str]) -> list[dict[str, Any]]:
+        slug, comp = pair
+        out: list[dict[str, Any]] = []
+        try:
+            r = requests.get(f"https://api.ashbyhq.com/posting-api/job-board/{slug}", timeout=6, headers=headers)
+            if r.status_code != 200:
+                return out
+            for j in r.json().get("jobs", []):
+                loc = str(j.get("location") or "").strip()
+                if not _is_india_city_or_country(loc):
+                    continue
+                title = str(j.get("title") or "").strip()
+                url = str(j.get("jobUrl") or j.get("applyUrl") or "").strip()
+                if not title or not url.startswith("http"):
+                    continue
+                emp_type = _infer_emp_type(title, str(j.get("employmentType") or ""))
+                out.append(
+                    {
+                        "external_id": f"ashby_{slug}_{j.get('id') or title}",
+                        "title": title,
+                        "company_name": comp,
+                        "company_logo": "",
+                        "location": loc if "india" in loc.lower() else f"{loc}, India",
+                        "work_mode": "Remote" if j.get("isRemote") else "On-site / Hybrid",
+                        "employment_type": emp_type,
+                        "experience_level": _infer_experience(title, "", emp_type),
+                        "qualification": _infer_qualification(title, ""),
+                        "sector": "Global MNC / Data & AI",
+                        "salary_stipend": "Not disclosed",
+                        "duration": "Internship term (see posting)" if emp_type == "Internship" else "N/A",
+                        "posted_date": str(j.get("publishedAt") or "")[:10] or "Recent",
+                        "deadline": "See official posting",
+                        "is_verified": True,
+                        "source": f"{comp} Official Careers (Ashby)",
+                        "apply_url": url,
+                        "required_skills": _extract_skills(title, [str(j.get("department") or "")], ""),
+                        "description_snippet": f"{title} at {comp} ({loc}).",
+                        "last_updated": fetched_at,
+                    }
+                )
+        except Exception:
+            pass
+        return out
+
+    def _fetch_python_org_rss() -> list[dict[str, Any]]:
+        import xml.etree.ElementTree as ET
+        out: list[dict[str, Any]] = []
+        try:
+            r = requests.get("https://www.python.org/jobs/feed/rss/", timeout=6, headers=headers)
+            if r.status_code != 200:
+                return out
+            root = ET.fromstring(r.text)
+            for item in root.findall(".//item"):
+                raw_title = str(item.findtext("title") or "").strip()
+                url = str(item.findtext("link") or "").strip()
+                desc = str(item.findtext("description") or "")
+                if not raw_title or not url.startswith("http"):
+                    continue
+                if "," in raw_title:
+                    role_part, comp_part = raw_title.rsplit(",", 1)
+                    title, company = role_part.strip(), comp_part.strip()
+                else:
+                    title, company = raw_title, "Python.org Employer"
+                blob = f"{raw_title} {desc}".lower()
+                is_india = _is_india_city_or_country(blob) or "pvt ltd" in blob
+                is_worldwide_remote = ("telecommute" in blob or "remote" in blob) and ("worldwide" in blob or "anywhere" in blob or "global" in blob)
+                if not (is_india or is_worldwide_remote):
+                    continue
+                loc = "India" if is_india else "Worldwide Remote (India Eligible)"
+                emp_type = _infer_emp_type(title, desc)
+                out.append(
+                    {
+                        "external_id": f"pyorg_{url.rstrip('/').split('/')[-1]}",
+                        "title": title,
+                        "company_name": company,
+                        "company_logo": "",
+                        "location": loc,
+                        "work_mode": "Remote" if "remote" in blob or "telecommute" in blob else "On-site / Hybrid",
+                        "employment_type": emp_type,
+                        "experience_level": _infer_experience(title, desc, emp_type),
+                        "qualification": _infer_qualification(title, desc),
+                        "sector": _infer_org_type(company, title, desc),
+                        "salary_stipend": "Not disclosed",
+                        "duration": "Internship term (see posting)" if emp_type == "Internship" else "N/A",
+                        "posted_date": "Recent",
+                        "deadline": "See official posting",
+                        "is_verified": True,
+                        "source": "Python.org Official Jobs Feed",
+                        "apply_url": url,
+                        "required_skills": _extract_skills(title, ["Python"], desc),
+                        "description_snippet": _strip_html(desc),
+                        "last_updated": fetched_at,
+                    }
+                )
+        except Exception:
+            pass
+        return out
+
     ats_cnt = 0
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        futures = [pool.submit(_fetch_gh, b) for b in _GH_BOARDS] + [pool.submit(_fetch_lever, b) for b in _LEVER_BOARDS]
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        futures = (
+            [pool.submit(_fetch_gh, b) for b in _GH_BOARDS]
+            + [pool.submit(_fetch_lever, b) for b in _LEVER_BOARDS]
+            + [pool.submit(_fetch_sr, s) for s in _SR_COMPANIES]
+            + [pool.submit(_fetch_ashby_india, ("snowflake", "Snowflake"))]
+            + [pool.submit(_fetch_python_org_rss)]
+        )
         for fut in futures:
             for item in fut.result():
                 if item["external_id"] not in seen_ids:
                     seen_ids.add(item["external_id"])
                     listings.append(item)
                     ats_cnt += 1
-    source_status["Official Company ATS (India)"] = f"OK ({ats_cnt})"
+    source_status["Official Company ATS & Feeds (India)"] = f"OK ({ats_cnt})"
 
     # 7. Optional Adzuna India API (credentials strictly from environment variables)
     adz_id = os.environ.get("ADZUNA_APP_ID", "").strip()
@@ -1213,7 +1386,7 @@ _UNRELATED_NONTECH_TOKENS: tuple[str, ...] = (
     "seo ", "recruiting", "people systems", "hris",
     "graphic designer", "product management", "product manager",
     "real estate", "accounts payable", "ar analyst", "product design",
-    "business growth",
+    "business growth", "fp&a", "sales development", "quality management",
 )
 
 _SOFT_SKILLS_ONLY: frozenset[str] = frozenset({"communication", "problem solving"})
@@ -1254,7 +1427,7 @@ def _is_clean_student_vacancy(job: dict[str, Any], student: dict[str, Any] | Non
     t_low = title.lower()
     if any(tok in t_low for tok in _NON_ENGLISH_OR_GERMAN_TOKENS):
         return False
-    if any(tok in t_low for tok in _SENIOR_ROLE_TOKENS) or re.search(r"\b([3-9]|1[0-5])\s*[-–+]\s*\d*\s*(?:yrs?|years?)\b", t_low):
+    if any(re.search(rf"\b{re.escape(tok.strip())}\b", t_low) if tok.strip().isalpha() else tok in t_low for tok in _SENIOR_ROLE_TOKENS) or re.search(r"\b([3-9]|1[0-5])\s*[-–+]\s*\d*\s*(?:yrs?|years?)\b", t_low):
         return False
     # Reject US-state or regional-only titles unless India is explicitly mentioned
     if "india" not in t_low and any(
@@ -1265,9 +1438,16 @@ def _is_clean_student_vacancy(job: dict[str, Any], student: dict[str, Any] | Non
     # Exclude unrelated support/sales/reviewer roles unless student interests explicitly match
     prefs_blob = " ".join(str(x).lower() for x in ((student or {}).get("career_preferences") or []))
     dept_low = str((student or {}).get("department") or "").lower()
+    deg_low = str((student or {}).get("degree") or "").lower()
     if any(tok in t_low for tok in _UNRELATED_NONTECH_TOKENS):
         if not any(k in prefs_blob or k in dept_low for k in ("sales", "marketing", "hr", "communication", "operations")):
             return False
+
+    # Reject Commerce/Finance-only qualifications when the student is in IT / CS / Engineering
+    is_tech_student = any(k in f"{deg_low} {dept_low}" for k in ("b.tech", "b.e.", "bca", "mca", "computer", "information", "engineering", "it"))
+    qual_low = str(job.get("qualification") or "").lower()
+    if is_tech_student and ("b.com" in qual_low or "bba" in qual_low or "mba" in qual_low) and "b.tech" not in qual_low:
+        return False
 
     # Exclude stale postings older than 90 days when parseable ISO date is present
     posted = str(job.get("posted_date") or "")[:10]
@@ -1280,6 +1460,41 @@ def _is_clean_student_vacancy(job: dict[str, Any], student: dict[str, Any] | Non
             pass
 
     return True
+
+
+EXPANDED_PRIORITY_MNCS: tuple[str, ...] = (
+    # 1. Global Technology & Product-Based Companies
+    "google", "microsoft", "amazon", "apple", "meta", "netflix", "adobe", "salesforce",
+    "oracle", "ibm", "cisco", "intel", "nvidia", "qualcomm", "dell", "hp",
+    "hewlett packard", "lenovo", "samsung", "sap", "servicenow", "intuit", "paypal",
+    "ebay", "uber", "airbnb", "linkedin", "atlassian", "vmware", "broadcom", "amd",
+    "nokia", "ericsson", "stripe", "twilio", "gitlab", "elastic", "zscaler", "rubrik", "anthropic",
+    # 2. Consulting & Professional Services MNCs
+    "deloitte", "accenture", "ey", "pwc", "kpmg", "mckinsey", "bcg", "boston consulting",
+    "bain", "capgemini", "cgi", "genpact", "exl", "ltimindtree", "ntt data", "dxc", "cognizant",
+    # 3. Leading IT & Software Companies
+    "tcs", "tata consultancy", "infosys", "wipro", "hcltech", "hcl", "tech mahindra",
+    "persistent", "mphasis", "hexaware", "coforge", "birlasoft", "zensar", "kpit",
+    "globant", "epam", "thoughtworks",
+    # 4. Banking, Finance & FinTech MNCs
+    "jpmorgan", "goldman sachs", "morgan stanley", "hsbc", "barclays", "citi",
+    "deutsche bank", "wells fargo", "american express", "visa", "mastercard",
+    "blackrock", "bloomberg", "fidelity", "fis", "fiserv", "groww", "paytm", "cred",
+    # 5. Analytics, Data & AI Companies
+    "fractal", "tiger analytics", "mu sigma", "tredence", "quantiphi", "nielseniq",
+    "morningstar", "s&p global", "gartner", "moody", "kantar", "zs associates",
+    "palantir", "snowflake", "databricks", "sas", "teradata", "informatica",
+    "cloudflare", "mongodb",
+    # 6. Other Global MNCs
+    "siemens", "bosch", "honeywell", "ge", "schneider electric", "philips", "abb",
+    "procter & gamble", "unilever", "coca-cola", "pepsico", "walmart", "target",
+    "fedex", "dhl",
+)
+
+
+def _is_priority_mnc(company_name: str) -> bool:
+    low = (company_name or "").lower()
+    return any(re.search(rf"\b{re.escape(m)}\b", low) for m in EXPANDED_PRIORITY_MNCS)
 
 
 def recommend_live_jobs_and_internships(
@@ -1488,6 +1703,15 @@ def recommend_live_jobs_and_internships(
             "score": relevance,
             "matched_skills": matched_names,
             "missing_skills": missing_names,
+            "required_skills": req,
+            "location": str(job.get("location") or "India").strip(),
+            "work_mode": str(job.get("work_mode") or "Remote").strip(),
+            "employment_type": "Internship" if is_intern else str(job.get("employment_type") or "Full-time").strip(),
+            "experience_level": str(job.get("experience_level") or "Entry Level").strip(),
+            "qualification": str(job.get("qualification") or "B.Tech / Graduate").strip(),
+            "salary_stipend": str(job.get("salary_stipend") or "Not disclosed").strip(),
+            "deadline": str(job.get("deadline") or "See official posting").strip(),
+            "posted_date": str(job.get("posted_date") or "Recent").strip(),
             "match_reason": "; ".join(reason_parts) or "Aligned with your academic background and career profile.",
             "source": job.get("source", "Verified Public API"),
             "last_updated": job.get("last_updated", "Recent"),
@@ -1497,12 +1721,31 @@ def recommend_live_jobs_and_internships(
         else:
             jobs_pool.append(entry)
 
-    jobs_pool.sort(key=lambda x: (-x["score"], x["company"]))
-    internships_pool.sort(key=lambda x: (-x["score"], x["company"]))
+    def _rank_key(item: dict[str, Any]) -> tuple:
+        return (
+            -item["score"],
+            0 if _is_priority_mnc(item["company"]) else 1,
+            0 if item["employment_type"] == "Internship" else 1,
+            item["company"],
+        )
+
+    jobs_pool.sort(key=_rank_key)
+    internships_pool.sort(key=_rank_key)
+
+    # Build a balanced Top 10 mix of Jobs + Internships (reserving up to 3 top internship slots when available)
+    top_interns = internships_pool[:3]
+    intern_ids = {x["id"] for x in top_interns}
+    remaining_slots = max(0, 10 - len(top_interns))
+    remaining_pool = [x for x in sorted([*jobs_pool[:max_per_section], *internships_pool[3:max_per_section]], key=_rank_key) if x["id"] not in intern_ids]
+    combined_top10 = sorted(
+        [*top_interns, *remaining_pool[:remaining_slots]],
+        key=_rank_key,
+    )[:10]
 
     return {
         "recommended_jobs": jobs_pool[:max_per_section],
         "recommended_internships": internships_pool[:max_per_section],
+        "top_10_opportunities": combined_top10,
     }
 
 

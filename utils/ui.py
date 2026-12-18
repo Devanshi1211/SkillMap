@@ -188,7 +188,13 @@ label {{
     border: 1px solid {t["border"]} !important;
     border-radius: 14px !important;
     color: {t["text"]} !important;
-    box-shadow: 0 2px 8px rgba(100, 43, 58, 0.04);
+    box-shadow: 0 2px 10px rgba(99, 44, 67, 0.05);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}}
+
+.pink-card:hover, .kpi-card:hover, .insight-card:hover, .pink-kpi:hover {{
+    box-shadow: 0 4px 16px rgba(99, 44, 67, 0.08);
+    border-color: {t["blush"]} !important;
 }}
 
 .pink-kpi {{

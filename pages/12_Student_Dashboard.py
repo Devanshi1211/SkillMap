@@ -56,15 +56,26 @@ def _safe_text(value: Any, fallback: str = "") -> str:
     return text if text else fallback
 
 
-def _kpi_card(label: Any, value: Any, sub: Any = "") -> None:
+def _kpi_card(label: Any, value: Any, sub: Any = "", icon: str = "📊") -> None:
     st.markdown(
         f"""
-        <div class="pink-kpi">
-            <div class="pink-kpi-label">{html.escape(_safe_text(label, "Metric"))}</div>
-            <div class="pink-kpi-value">{html.escape(_safe_text(value, "Not Available"))}</div>
-            <div class="pink-kpi-sub">{html.escape(_safe_text(sub))}</div>
+        <div class="pink-kpi" style="min-height:132px;height:100%;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">
+                <div class="pink-kpi-label" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{html.escape(_safe_text(label, "Metric"))}</div>
+                <span style="font-size:0.95rem;line-height:1;">{icon}</span>
+            </div>
+            <div class="pink-kpi-value" style="margin:0.25rem 0;">{html.escape(_safe_text(value, "Not Available"))}</div>
+            <div class="pink-kpi-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="{html.escape(_safe_text(sub))}">{html.escape(_safe_text(sub))}</div>
         </div>
         """,
+        unsafe_allow_html=True,
+    )
+
+
+def _chart_heading(title: str, subtitle: str = "") -> None:
+    sub_html = f'<div style="font-size:0.8rem;color:{TEXT_MUTED};margin-top:0.15rem;">{html.escape(subtitle)}</div>' if subtitle else ""
+    st.markdown(
+        f'<div style="margin-bottom:0.35rem;"><div style="font-size:1.02rem;font-weight:800;color:{PINK_PRIMARY};line-height:1.25;">{html.escape(title)}</div>{sub_html}</div>',
         unsafe_allow_html=True,
     )
 
@@ -127,7 +138,7 @@ viable_career_matches = [c for c in eligible_careers if c["suitability_pct"] >= 
 
 dept_display = _safe_text(student.get("department"), track_key)
 full_name_safe = _safe_text(student.get("full_name"), "Student")
-first_name_safe = full_name_safe.split()[0] if full_name_safe else "Student"
+first_name_safe = _safe_text(student.get("first_name")) or (full_name_safe.split()[0] if full_name_safe else "Student")
 college_safe = _safe_text(student.get("college_name"), "College Not Available")
 degree_safe = _safe_text(student.get("degree"), "Degree Not Available")
 branch_safe = _safe_text(student.get("branch"), "Branch Not Available")
@@ -186,37 +197,46 @@ with k1:
         "Total Skills Assessed",
         f"{assessed_count}/{assessed_count}" if latest else "0/8",
         f"+{len(manual_skills)} added in Profile" if manual_skills else dept_track_sub,
+        icon="⚡",
     )
 with k2:
     _kpi_card(
         "Overall Assessment Score",
         f"{pct_val}%" if pct_val is not None else ("Not Available" if latest else "Not Assessed"),
         score_sub,
+        icon="📊",
     )
 with k3:
     _kpi_card(
         "Total Projects",
         len(projects),
-        f"{sum(1 for p in projects if _safe_text(p.get('project_link')))} with GitHub links" if projects else "0 added yet",
+        f"{sum(1 for p in projects if _safe_text(p.get('project_link')))} with GitHub links" if projects else "None added yet",
+        icon="💻",
     )
-    if not projects:
-        if st.button("+ Add Project", key="kpi_add_proj", width="stretch"):
-            st.switch_page("pages/8_Student_Profile.py")
 with k4:
     _kpi_card(
         "Total Certificates",
         len(certificates),
-        "Verified credentials" if certificates else "0 added yet",
+        "Verified credentials" if certificates else "None added yet",
+        icon="🏅",
     )
-    if not certificates:
-        if st.button("+ Add Certificate", key="kpi_add_cert", width="stretch"):
-            st.switch_page("pages/8_Student_Profile.py")
 with k5:
     _kpi_card(
         "Career Matches",
         len(viable_career_matches),
         f"Best: {_safe_text(best_career.get('role'))} ({best_career.get('suitability_pct', 0)}%)" if best_career else "Pending",
+        icon="🎯",
     )
+
+if not projects or not certificates:
+    st.markdown("<div style='height: 0.45rem;'></div>", unsafe_allow_html=True)
+    act_cols = st.columns([1.2, 1.2, 2.6])
+    with act_cols[0]:
+        if not projects and st.button("+ Add Project in Profile", key="kpi_add_proj", width="stretch"):
+            st.switch_page("pages/8_Student_Profile.py")
+    with act_cols[1]:
+        if not certificates and st.button("+ Add Certificate in Profile", key="kpi_add_cert", width="stretch"):
+            st.switch_page("pages/8_Student_Profile.py")
 
 st.markdown("<div style='height: 0.75rem;'></div>", unsafe_allow_html=True)
 
@@ -252,6 +272,7 @@ if latest and assessed_scores:
 
     with r1_c1:
         with st.container(border=True):
+            _chart_heading("1. Skill Proficiency Breakdown", "Actual assessment score by subject")
             df_bar = pd.DataFrame(assessed_scores).copy()
             df_bar["Tier"] = df_bar["percentage"].apply(
                 lambda p: "Strong (>=75%)" if p >= 75 else ("Intermediate (50–74%)" if p >= 50 else "Needs Work (<50%)")
@@ -265,27 +286,27 @@ if latest and assessed_scores:
                 orientation="h",
                 text="percentage",
                 color_discrete_map={
-                    "Strong (>=75%)": PINK_DEEP,
-                    "Intermediate (50–74%)": PINK_PRIMARY,
-                    "Needs Work (<50%)": PINK_MID,
+                    "Strong (>=75%)": PINK_PRIMARY,
+                    "Intermediate (50–74%)": PINK_MID,
+                    "Needs Work (<50%)": PINK_LIGHT,
                 },
                 custom_data=["correct", "total"],
             )
             fig1.update_traces(
                 texttemplate="%{text:.0f}%",
                 textposition="outside",
+                textfont=dict(size=12, color=TEXT_CHARCOAL),
                 hovertemplate="<b>%{y}</b><br>Score: %{x:.1f}% (%{customdata[0]}/%{customdata[1]} correct)<extra></extra>",
             )
             fig1.update_layout(
-                title=dict(text="1. Skill Proficiency Breakdown", font=dict(size=15, color=TEXT_CHARCOAL)),
-                height=340,
+                height=360,
                 paper_bgcolor=CARD_BG,
                 plot_bgcolor=CARD_BG,
-                font=dict(color=TEXT_CHARCOAL),
-                margin=dict(l=15, r=35, t=55, b=25),
-                xaxis=dict(title="Score (%)", range=[0, 118], gridcolor=PINK_SOFT),
-                yaxis=dict(title=""),
-                legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0, title=None, font=dict(size=11)),
+                font=dict(color=TEXT_CHARCOAL, size=12),
+                margin=dict(l=10, r=45, t=15, b=65),
+                xaxis=dict(title="Score (%)", range=[0, 118], gridcolor=PINK_SOFT, tickfont=dict(size=11)),
+                yaxis=dict(title="", tickfont=dict(size=12)),
+                legend=dict(orientation="h", yanchor="top", y=-0.20, xanchor="center", x=0.5, title=None, font=dict(size=11)),
             )
             st.plotly_chart(fig1, width="stretch")
             top_sk = sorted_skills_desc[0]
@@ -297,45 +318,31 @@ if latest and assessed_scores:
 
     with r1_c2:
         with st.container(border=True):
+            _chart_heading("2. Career Match Ranking (Top 5)", "Sorted highest to lowest compatibility")
             top_roles_chart = list(reversed(eligible_careers[:5]))
             roles_y = [r["role"] for r in top_roles_chart]
             vals_x = [r["suitability_pct"] for r in top_roles_chart]
-            fig2 = go.Figure()
-            for role_name, val in zip(roles_y, vals_x):
-                is_best = best_career and role_name == best_career["role"]
-                fig2.add_trace(
-                    go.Scatter(
-                        x=[0, val],
-                        y=[role_name, role_name],
-                        mode="lines",
-                        line=dict(color=PINK_DEEP if is_best else "#C77C91", width=4 if is_best else 2.5),
-                        showlegend=False,
-                        hoverinfo="skip",
-                    )
-                )
-            marker_colors = [PINK_DEEP if (best_career and r == best_career["role"]) else PINK_PRIMARY for r in roles_y]
-            fig2.add_trace(
-                go.Scatter(
+            bar_colors = [PINK_PRIMARY if (best_career and r == best_career["role"]) else PINK_MID for r in roles_y]
+            fig2 = go.Figure(
+                go.Bar(
                     x=vals_x,
                     y=roles_y,
-                    mode="markers+text",
-                    marker=dict(size=[16 if (best_career and r == best_career["role"]) else 12 for r in roles_y], color=marker_colors, line=dict(color="#FFFFFF", width=2)),
+                    orientation="h",
+                    marker=dict(color=bar_colors, line=dict(color="#FFFFFF", width=1)),
                     text=[f"{v:.1f}% ★" if (best_career and r == best_career["role"]) else f"{v:.1f}%" for r, v in zip(roles_y, vals_x)],
-                    textposition="middle right",
-                    textfont=dict(size=11, color=TEXT_CHARCOAL),
-                    name="Role Compatibility",
+                    textposition="outside",
+                    textfont=dict(size=12, color=TEXT_CHARCOAL),
                     hovertemplate="<b>%{y}</b><br>Career Match: %{x:.1f}%<extra></extra>",
                 )
             )
             fig2.update_layout(
-                title=dict(text="2. Career Match Ranking (Top 5)", font=dict(size=15, color=TEXT_CHARCOAL)),
-                height=340,
+                height=360,
                 paper_bgcolor=CARD_BG,
                 plot_bgcolor=CARD_BG,
-                font=dict(color=TEXT_CHARCOAL),
-                margin=dict(l=15, r=65, t=55, b=25),
-                xaxis=dict(title="Compatibility (%)", range=[0, 118], gridcolor=PINK_SOFT),
-                yaxis=dict(title="", categoryorder="array", categoryarray=roles_y),
+                font=dict(color=TEXT_CHARCOAL, size=12),
+                margin=dict(l=10, r=60, t=15, b=45),
+                xaxis=dict(title="Compatibility (%)", range=[0, 118], gridcolor=PINK_SOFT, tickfont=dict(size=11)),
+                yaxis=dict(title="", categoryorder="array", categoryarray=roles_y, tickfont=dict(size=12)),
                 showlegend=False,
             )
             st.plotly_chart(fig2, width="stretch")
@@ -349,6 +356,7 @@ if latest and assessed_scores:
 
     with r2_c1:
         with st.container(border=True):
+            _chart_heading("3. Skill Distribution by Proficiency Tier", "Balance across Beginner, Intermediate & Advanced")
             adv_n = sum(1 for s in assessed_scores if s["percentage"] >= 75)
             int_n = sum(1 for s in assessed_scores if 50 <= s["percentage"] < 75)
             beg_n = sum(1 for s in assessed_scores if s["percentage"] < 50)
@@ -384,12 +392,11 @@ if latest and assessed_scores:
                 showarrow=False,
             )
             fig3.update_layout(
-                title=dict(text="3. Skill Distribution by Proficiency Tier", font=dict(size=15, color=TEXT_CHARCOAL)),
-                height=340,
+                height=330,
                 paper_bgcolor=CARD_BG,
-                font=dict(color=TEXT_CHARCOAL),
-                margin=dict(l=15, r=15, t=55, b=20),
-                legend=dict(orientation="h", yanchor="bottom", y=-0.12, xanchor="center", x=0.5, font=dict(size=11)),
+                font=dict(color=TEXT_CHARCOAL, size=12),
+                margin=dict(l=15, r=15, t=15, b=45),
+                legend=dict(orientation="h", yanchor="top", y=-0.08, xanchor="center", x=0.5, font=dict(size=11)),
             )
             st.plotly_chart(fig3, width="stretch")
             _insight_caption(
@@ -440,17 +447,17 @@ if latest and assessed_scores:
                     ),
                 ]
             )
+            _chart_heading(f"4. Current vs Required Skills ({selected_comp_role})", "Your assessed level vs target role benchmark")
             fig4.update_layout(
-                title=dict(text=f"4. Current vs Required Skills ({selected_comp_role})", font=dict(size=15, color=TEXT_CHARCOAL)),
                 barmode="group",
                 height=300,
                 paper_bgcolor=CARD_BG,
                 plot_bgcolor=CARD_BG,
-                font=dict(color=TEXT_CHARCOAL),
-                margin=dict(l=15, r=15, t=45, b=25),
+                font=dict(color=TEXT_CHARCOAL, size=12),
+                margin=dict(l=15, r=15, t=15, b=60),
                 yaxis=dict(title="Proficiency (%)", range=[0, 118], gridcolor=PINK_SOFT),
                 xaxis=dict(title="", tickangle=-18),
-                legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0, font=dict(size=11)),
+                legend=dict(orientation="h", yanchor="top", y=-0.24, xanchor="center", x=0.5, font=dict(size=11)),
             )
             st.plotly_chart(fig4, width="stretch")
             biggest_gap = next((r for r in comp_rows if r["gap_pct"] > 0), None)
