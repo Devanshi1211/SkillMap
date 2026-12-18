@@ -1,0 +1,667 @@
+/* SkillMap Premium Pink & White Theme */
+
+:root {
+    --bg-main: #FFF7FB;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #FCE7F3;
+    --border-warm: #FBCFE8;
+    --text-primary: #374151;
+    --text-secondary: #6B7280;
+    --pink-primary: #DB2777;
+    --pink-deep: #BE185D;
+    --pink-soft: #FCE7F3;
+    --teal-dark: #0F766E;
+    --teal-mid: #0D9488;
+    --teal-light: #CCFBF1;
+    --amber-accent: #D97706;
+    --amber-light: #FEF3C7;
+}
+
+.stApp {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+}
+
+/* Tighten top padding for clean BI layout */
+.block-container {
+    padding-top: 1.8rem;
+    padding-bottom: 2.5rem;
+    max-width: 1280px;
+}
+
+/* Sidebar Navigation — Clean White & Soft Pink SaaS Styling */
+section[data-testid="stSidebar"] {
+    background-color: #FFFFFF;
+    border-right: 1px solid #FCE7F3;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] {
+    padding: 0.85rem 1rem 0.7rem 1rem;
+    margin-bottom: 0.25rem;
+    background-color: #FFF7FB;
+    border-bottom: 1px solid #FCE7F3;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarLogo"] {
+    height: auto;
+    max-height: 50px;
+    width: auto;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNav"] {
+    padding-top: 0.45rem;
+    padding-bottom: 0.2rem;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavItems"] {
+    padding: 0 0.65rem;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLinkContainer"] {
+    margin-bottom: 0.2rem;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"] {
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    color: #374151;
+    font-weight: 500;
+    font-size: 0.91rem;
+    border-left: 3px solid transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"] svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: #6B7280;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"]:hover {
+    background-color: #FDF2F8;
+    color: #BE185D;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"]:hover svg {
+    color: #DB2777;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"][aria-current="page"] {
+    background-color: #FCE7F3;
+    color: #BE185D;
+    font-weight: 600;
+    border-left: 3px solid #DB2777;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"][aria-current="page"] svg,
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"][aria-current="page"] span {
+    color: #BE185D !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavSeparator"] {
+    margin: 0.5rem 0.85rem;
+    border-color: #FCE7F3;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
+    padding: 0.45rem 0.9rem 0.9rem 0.9rem;
+}
+
+.sidebar-footer-card {
+    background-color: #FFF7FB;
+    border: 1px solid #FCE7F3;
+    border-radius: 10px;
+    padding: 0.5rem 0.7rem;
+    margin-top: 0.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sidebar-footer-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #BE185D;
+    line-height: 1.25;
+}
+
+.sidebar-footer-sub {
+    font-size: 0.71rem;
+    color: #6B7280;
+    margin-top: 0.08rem;
+}
+
+.pink-header {
+    background-color: #FFFFFF;
+    border: 1px solid #FCE7F3;
+    border-left: 5px solid #DB2777;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 3px rgba(219, 39, 119, 0.06);
+}
+
+.pink-header-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #DB2777;
+    margin-bottom: 0.25rem;
+}
+
+.pink-header-title {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #374151;
+    margin: 0 0 0.3rem 0;
+}
+
+.pink-header-subtitle {
+    font-size: 0.95rem;
+    color: #4B5563;
+    margin: 0;
+}
+
+.pink-stepper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.pink-step {
+    background-color: #FFFFFF;
+    border: 1px solid #FCE7F3;
+    color: #6B7280;
+    border-radius: 999px;
+    padding: 0.38rem 0.85rem;
+    font-size: 0.83rem;
+    font-weight: 600;
+}
+
+.pink-step-active {
+    background-color: #DB2777;
+    border-color: #DB2777;
+    color: #FFFFFF;
+}
+
+.pink-step-done {
+    background-color: #FCE7F3;
+    border-color: #F9A8D4;
+    color: #BE185D;
+}
+
+.pink-card {
+    background-color: #FFFFFF;
+    border: 1px solid #FCE7F3;
+    border-radius: 12px;
+    padding: 1.15rem 1.35rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(219, 39, 119, 0.05);
+}
+
+.pink-kpi {
+    background-color: #FFFFFF;
+    border: 1px solid #FCE7F3;
+    border-top: 3px solid #DB2777;
+    border-radius: 10px;
+    padding: 0.95rem 1.1rem;
+    height: 100%;
+}
+
+.pink-kpi-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6B7280;
+    margin-bottom: 0.3rem;
+}
+
+.pink-kpi-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #BE185D;
+    line-height: 1.15;
+    margin-bottom: 0.2rem;
+}
+
+.pink-kpi-sub {
+    font-size: 0.8rem;
+    color: #6B7280;
+}
+
+.pink-badge {
+    display: inline-block;
+    background-color: #FCE7F3;
+    color: #BE185D;
+    font-weight: 600;
+    font-size: 0.76rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+}
+
+.pink-question-box {
+    background-color: #FFF7FB;
+    border: 1px solid #FCE7F3;
+    border-left: 4px solid #DB2777;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    color: #374151;
+}
+
+/* Style Streamlit native st.container(border=True) cleanly with zero empty wrappers */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #FFFFFF;
+    border: 1px solid #FCE7F3 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 8px rgba(219, 39, 119, 0.05);
+}
+
+/* Rounded input fields and primary pink buttons */
+div[data-baseweb="input"] > div,
+div[data-baseweb="select"] > div,
+div[data-baseweb="textarea"] > div {
+    border-radius: 10px !important;
+    border-color: #FBCFE8 !important;
+}
+
+.stButton > button[kind="primary"] {
+    background-color: #DB2777 !important;
+    border-color: #DB2777 !important;
+    color: #FFFFFF !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background-color: #BE185D !important;
+    border-color: #BE185D !important;
+}
+
+.stButton > button[kind="secondary"] {
+    border-radius: 10px !important;
+    border-color: #FBCFE8 !important;
+    color: #BE185D !important;
+}
+
+.pink-section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #BE185D;
+    margin: 0 0 0.2rem 0;
+}
+
+.pink-section-sub {
+    font-size: 0.88rem;
+    color: #6B7280;
+    margin: 0 0 0.75rem 0;
+}
+
+/* Jobs & Internships Redesign — Hero Banner, KPIs, Cards, Circular Match Ring */
+.jobs-hero-banner {
+    background: linear-gradient(120deg, #DB2777 0%, #BE185D 62%, #9D174D 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 1.45rem 1.75rem;
+    margin-bottom: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    box-shadow: 0 8px 22px rgba(219, 39, 119, 0.18);
+}
+
+.jobs-hero-eyebrow {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #FCE7F3;
+    margin-bottom: 0.25rem;
+}
+
+.jobs-hero-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 0.3rem 0;
+    line-height: 1.2;
+}
+
+.jobs-hero-sub {
+    font-size: 0.96rem;
+    color: #FDF2F8;
+    margin: 0 0 0.75rem 0;
+}
+
+.jobs-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.jobs-hero-pill {
+    background-color: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.24rem 0.7rem;
+    border-radius: 999px;
+}
+
+.jobs-hero-art {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.opp-kpi-card {
+    background-color: #FDF2F8;
+    border: 1px solid #FCE7F3;
+    border-radius: 12px;
+    padding: 0.9rem 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    box-shadow: 0 2px 6px rgba(219, 39, 119, 0.05);
+    height: 100%;
+}
+
+.opp-kpi-num {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #BE185D;
+    line-height: 1.1;
+}
+
+.opp-kpi-label {
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: #4B5563;
+    margin-top: 0.2rem;
+}
+
+.opp-kpi-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: #FCE7F3;
+    color: #DB2777;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.job-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.9rem;
+}
+
+.job-card-brand {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+
+.company-logo-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: contain;
+    background-color: #FFF7FB;
+    border: 1px solid #FCE7F3;
+    padding: 3px;
+    flex-shrink: 0;
+}
+
+.company-monogram {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: #FCE7F3;
+    color: #BE185D;
+    font-weight: 700;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.verified-pill {
+    display: inline-block;
+    background-color: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.14rem 0.52rem;
+    border-radius: 999px;
+    margin-left: 0.35rem;
+}
+
+.skill-chip {
+    display: inline-block;
+    background-color: #FFF7FB;
+    border: 1px solid #FBCFE8;
+    color: #BE185D;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    margin: 0.15rem 0.25rem 0.15rem 0;
+}
+
+.match-ring-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0.4rem 0 0.75rem 0;
+}
+
+.loc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.38rem 0.55rem;
+    border-radius: 8px;
+    background-color: #FFF7FB;
+    border: 1px solid #FCE7F3;
+    margin-bottom: 0.35rem;
+    font-size: 0.85rem;
+    color: #374151;
+}
+
+.loc-count-pill {
+    background-color: #FCE7F3;
+    color: #BE185D;
+    font-weight: 700;
+    font-size: 0.76rem;
+    padding: 0.12rem 0.55rem;
+    border-radius: 999px;
+}
+
+@media (max-width: 1100px) {
+    .opp-kpi-card {
+        padding: 0.72rem 0.85rem;
+    }
+    .opp-kpi-num {
+        font-size: 1.35rem;
+    }
+    .opp-kpi-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .jobs-hero-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.15rem 1.2rem;
+    }
+    .jobs-hero-art {
+        display: none;
+    }
+    .job-card-top {
+        flex-direction: column;
+    }
+}
+
+/* Page header banner */
+.skillmap-header {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F0FDFA 100%);
+    border: 1px solid #CCFBF1;
+    border-left: 5px solid #0F766E;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(28, 25, 23, 0.05);
+}
+
+.skillmap-header-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0D9488;
+    margin-bottom: 0.25rem;
+}
+
+.skillmap-header-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1C1917;
+    margin: 0 0 0.35rem 0;
+    line-height: 1.2;
+}
+
+.skillmap-header-subtitle {
+    font-size: 0.96rem;
+    color: #57534E;
+    margin: 0;
+    line-height: 1.45;
+}
+
+/* KPI Metric Cards */
+.kpi-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E7E5E4;
+    border-top: 3px solid #0D9488;
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+    box-shadow: 0 1px 3px rgba(28, 25, 23, 0.04);
+    height: 100%;
+}
+
+.kpi-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #57534E;
+    margin-bottom: 0.35rem;
+}
+
+.kpi-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0F766E;
+    line-height: 1.15;
+    margin-bottom: 0.25rem;
+    word-break: break-word;
+}
+
+.kpi-delta {
+    font-size: 0.82rem;
+    color: #78716C;
+}
+
+/* Chart Card & Explanation Box */
+.chart-insight {
+    background-color: #F8FAFC;
+    background: #F5F2ED;
+    border-left: 3px solid #0D9488;
+    border-radius: 0 8px 8px 0;
+    padding: 0.7rem 1rem;
+    margin-top: -0.35rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+    color: #44403C;
+    line-height: 1.45;
+}
+
+/* Insight / Recommendation Cards */
+.insight-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E7E5E4;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.9rem;
+    box-shadow: 0 1px 2px rgba(28, 25, 23, 0.03);
+}
+
+.insight-card h4 {
+    margin: 0 0 0.4rem 0;
+    color: #0F766E;
+    font-size: 1rem;
+}
+
+.insight-card p {
+    margin: 0;
+    color: #44403C;
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+/* Status badges */
+.badge-ready {
+    display: inline-block;
+    background-color: #CCFBF1;
+    color: #0F766E;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+}
+
+.badge-gap {
+    display: inline-block;
+    background-color: #FEF3C7;
+    color: #B45309;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+}
+
+.badge-info {
+    display: inline-block;
+    background-color: #E7E5E4;
+    color: #44403C;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+}
+
+/* Section title spacing */
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1C1917;
+    margin: 0.75rem 0 0.6rem 0;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid #E7E5E4;
+}

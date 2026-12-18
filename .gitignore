@@ -1,0 +1,25 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Environment & Secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Local Private Database & Student Uploads
+data/*.db
+data/*.sqlite*
+data/uploads/
+*.db
+*.sqlite3
+
+# Logs & OS Artifacts
+*.log
+.DS_Store
+Thumbs.db

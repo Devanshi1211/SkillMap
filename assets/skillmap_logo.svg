@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="52" viewBox="0 0 256 52" fill="none">
+  <rect x="2" y="7" width="38" height="38" rx="9" fill="#DB2777"/>
+  <path d="M12 33V25M19 33V17M26 33V21M32 33V15" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="32" cy="15" r="2.2" fill="#FCE7F3"/>
+  <text x="50" y="24" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#374151">SkillMap</text>
+  <text x="50" y="39" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#DB2777">Personalized Career Intelligence</text>
+</svg>
